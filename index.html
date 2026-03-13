@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Dad 🎉</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:rgb(116, 147, 238);
+color:white;
+overflow-x:hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:transparent;
+box-shadow:
+20px 30px white,
+120px 80px white,
+240px 140px white,
+360px 60px white,
+480px 200px white,
+600px 120px white,
+720px 50px white,
+840px 160px white,
+960px 90px white,
+1080px 220px white;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+/* START SCREEN */
+
+#startScreen{
+position:fixed;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:#0a0a2a;
+z-index:1000;
+text-align:center;
+}
+
+#startScreen h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+#startScreen button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* MAIN CONTENT */
+
+.container{
+display:none;
+min-height:100vh;
+align-items:center;
+justify-content:center;
+gap:60px;
+flex-wrap:wrap;
+padding:40px;
+opacity:0;
+transform:scale(0.9);
+transition:all 1.5s ease;
+}
+.container.show{
+opacity:1;
+transform:scale(1);
+}
+
+.photo img{
+width:320px;
+border-radius:20px;
+box-shadow:0 0 40px white;
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 20px white;}
+to{box-shadow:0 0 60px white;}
+}
+
+.text{
+max-width:500px;
+}
+
+h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+p{
+font-size:22px;
+line-height:1.6;
+}
+
+.signature{
+margin-top:20px;
+font-style:italic;
+}
+
+/* EMOJIS FLOATING */
+
+.emoji{
+position:absolute;
+font-size:2rem;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:40px;
+}
+
+p{
+font-size:18px;
+}
+
+.photo img{
+width:260px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- START SCREEN -->
+
+<div id="startScreen">
+
+<h1>🎁 A Special Birthday Surprise 🎁</h1>
+
+<button onclick="startExperience()">Open</button>
+
+</div>
+
+<audio id="music" src="https://www.mboxdrive.com/happy_birthday_song.mp3"></audio>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+<div class="photo">
+
+<img id="dadPhoto" src="WhatsApp Image 2026-03-12 at 18.55.49.jpeg">
+
+</div>
+
+<div class="text">
+
+<h1>🎉 Happy Birthday Dad 🎉</h1>
+
+<p id="message"></p>
+
+<p class="signature">From your second son ❤️</p>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+/* START EXPERIENCE */
+
+function startExperience(){
+
+document.getElementById("startScreen").style.display="none";
+
+const container=document.querySelector(".container");
+
+container.style.display="flex";
+
+setTimeout(()=>{
+container.classList.add("show");
+},50);
+
+document.getElementById("music").play();
+
+bigConfetti();
+
+startTyping();
+
+}
+
+/* BIG CONFETTI EXPLOSION */
+
+function bigConfetti(){
+
+confetti({particleCount:150,spread:100,origin:{x:0}});
+confetti({particleCount:150,spread:100,origin:{x:1}});
+confetti({particleCount:150,spread:100,origin:{y:0.6}});
+
+}
+
+/* CONTINUOUS CONFETTI */
+
+setInterval(()=>{
+
+confetti({
+particleCount:5,
+spread:70,
+origin:{y:0.6}
+})
+
+},200);
+
+/* TYPEWRITER MESSAGE */
+
+const text = `Dear Dad, today we celebrate not only your birthday, but the incredible man and father you are. Your love, strength, and wisdom are the foundation of our family and the light that guides us every day.
+
+May God bless you with long life, good health, peace, and endless happiness. Thank you for your sacrifices, your guidance, and the unconditional love you give us.
+
+You are more than a father,  you are our protector, our teacher, and our inspiration.
+
+Happy Birthday, Dad. We love you more than words can ever express.`;
+
+let i=0;
+
+function startTyping(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(startTyping,40);
+
+}
+
+}
+
+/* HEARTS ON CLICK */
+
+document.addEventListener("click",function(e){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.style.position="absolute";
+
+heart.style.left=e.pageX+"px";
+
+heart.style.top=e.pageY+"px";
+
+heart.style.fontSize="30px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),1000);
+
+});
+
+/* FLOATING EMOJIS */
+
+const emojis=["🎂","🎉","✨","❤️"];
+
+setInterval(()=>{
+
+const emoji=document.createElement("div");
+
+emoji.className="emoji";
+
+emoji.style.left=Math.random()*100+"vw";
+
+emoji.style.fontSize=(Math.random()*2+1)+"rem";
+
+emoji.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+
+document.body.appendChild(emoji);
+
+setTimeout(()=>emoji.remove(),4000);
+
+},300);
+
+</script>
+
+</body>
+</html>
